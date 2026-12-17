@@ -1,31 +1,26 @@
 name: Experimental Observations
-
 on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
-
 permissions:
   contents: write
-
+concurrency: profile-figures
 jobs:
   metrics:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
     steps:
-      - name: Collect statistically questionable evidence
-        uses: lowlighter/metrics@v3.34
+      - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: flowdrivenml
-          filename: assets/metrics.svg
-          template: classic
-          base: header, activity, repositories
-          config_timezone: Europe/Lisbon
-          config_display: large
-
-          plugin_languages: yes
-          plugin_languages_limit: 8
-
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
+          ref: main
+      - run: python3 scripts/research.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add README.md assets/observations.svg assets/complexity.svg assets/interval.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update experimental observations"
+          git push origin HEAD:main
