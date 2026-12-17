@@ -13,7 +13,11 @@ Currently investigating whether sufficient computational complexity can compensa
 ## Experimental observations
 
 <!-- live:start -->
-The first observation is pending. The null hypothesis remains in excellent health.
+![Language distribution and weekly contribution candles](assets/observations.svg)
+
+*Figs. 2–3. Public non-fork repositories, up to 100 most recently pushed. Each candle spans the weekly low and high daily contribution counts. The body connects the first and last day. Cyan indicates a flat or rising count.*
+
+**550 contributions in 12 weeks.** The null hypothesis remains in excellent health.
 <!-- live:end -->
 
 ## Research apparatus
