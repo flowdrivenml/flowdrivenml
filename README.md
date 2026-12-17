@@ -13,11 +13,11 @@ Currently investigating whether sufficient computational complexity can compensa
 ## Experimental observations
 
 <!-- live:start -->
-![Language distribution and weekly contribution candles](assets/observations.svg)
+![Language mix by bytes for Rust, Python, Shell and Others](assets/observations.svg)
 
-*Figs. 2–3. Public non-fork repositories, up to 100 most recently pushed. Each candle spans the weekly low and high daily contribution counts. The body connects the first and last day. Cyan indicates a flat or rising count.*
+*Fig. 2. Up to 100 recently pushed public, non-fork repositories. Notebook and HTML bytes excluded.*
 
-**550 contributions in 12 weeks.** The null hypothesis remains in excellent health.
+The null hypothesis remains in excellent health.
 <!-- live:end -->
 
 ## Research apparatus
@@ -30,6 +30,6 @@ Currently investigating whether sufficient computational complexity can compensa
 
 ![Illustrative effect estimate with a confidence interval crossing zero](assets/interval.svg)
 
-*Fig. 4. We increased the sample size. Zero declined to leave.*
+*Fig. 3. We increased the sample size. Zero declined to leave.*
 
 **Funding disclosure** — Self-funded, unfortunately.
